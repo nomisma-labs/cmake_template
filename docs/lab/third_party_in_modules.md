@@ -1,7 +1,7 @@
 # Third-party code with CMake and modules
 
 Updated: 2026-10-17. The findings below were validated with GCC 16 and Clang 19; the template's
-builds and tests that cover them also pass with Clang 22 ([toolchain.md](toolchain.md#clang-22)).
+builds and tests that cover them also pass with Clang 22 ([toolchain.md][clang-22]).
 
 ## nlohmann_json in a module's global module fragment
 
@@ -138,3 +138,5 @@ are off, and its install rules are off too unless `JSON_Install` is set, which t
 (so an installed package brings nlohmann along for `find_package` consumers).
 
 Other libraries: case by case.
+
+[clang-22]: toolchain.md#clang-22

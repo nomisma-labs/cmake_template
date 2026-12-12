@@ -1,11 +1,18 @@
 # Changelog
 
-Notable changes to this repo. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and versions follow [Semantic Versioning](https://semver.org); how to release:
-[docs/kit/build.md](docs/kit/build.md#versioning).
+Notable changes to this repo. The format follows [Keep a Changelog][format],
+and versions follow [Semantic Versioning][semver]; how to release:
+[docs/kit/build.md][versioning].
 A release's `### Upgrade` section lists the steps derived repos take by hand; `tools/kit/sync_template.py` prints them. <!-- template-only -->
 
 ## [Unreleased]
+
+## [0.14.3] - 2026-12-13
+
+### Changed
+
+- Move Markdown link definitions to the end of each document. Generated changelogs and
+  upgrade notes from `sync_template.py` retain the definitions they use.
 
 ## [0.14.2] - 2026-11-24
 
@@ -42,7 +49,7 @@ A release's `### Upgrade` section lists the steps derived repos take by hand; `t
 
 - Existing consumers must add `project_license.json` with their current license and copyright,
   and any repository-owned MIT files. Keep the existing project license unless intentionally
-  relicensing it. Follow [license selection](docs/kit/new_repo.md#licensing).
+  relicensing it. Follow [license selection][licensing].
 - Synchronize the shared MIT kit and its notice together. This does not relicense older
   revisions or other files left in a consumer repository.
 
@@ -147,7 +154,7 @@ A release's `### Upgrade` section lists the steps derived repos take by hand; `t
   `run-clang-tidy-22`) and the CI image, instead of Clang 19. clang-format 22 formats our code
   exactly as 19 did. Clang 22 builds modules with reduced BMIs by default, and since Clang 21
   `-fsanitize=undefined` no longer includes `vptr`. Validation:
-  [docs/lab/toolchain.md](docs/lab/toolchain.md#clang-22).
+  [docs/lab/toolchain.md][clang-22].
 
 ### Upgrade
 
@@ -162,7 +169,7 @@ A release's `### Upgrade` section lists the steps derived repos take by hand; `t
 
 - Catch2 3.16.1: `nom_find_catch2()` accepts an installed Catch2 3.16.1 or newer within major
   version 3, so Ubuntu's 3.7.1 no longer counts; otherwise each build tree downloads and builds
-  3.16.1. [docs/kit/build.md](docs/kit/build.md#toolchain) installs it once per machine, and the CI
+  3.16.1. [docs/kit/build.md][toolchain] installs it once per machine, and the CI
   image builds it. Since Catch2 3.9, a suite's test cases run in random order.
 - cmake_template's toolchain report shows which Catch2 builds use, and compares the CI image's
   Catch2 with the kit's.
@@ -171,7 +178,7 @@ A release's `### Upgrade` section lists the steps derived repos take by hand; `t
 
 ### Upgrade
 
-- Install Catch2 3.16.1 on each machine ([docs/kit/build.md](docs/kit/build.md#toolchain));
+- Install Catch2 3.16.1 on each machine ([docs/kit/build.md][toolchain]);
   without it every build tree downloads and builds it.
 - A suite whose test cases depend on each other's order now fails intermittently. Fix the
   dependency; `--order decl` runs the cases in declaration order meanwhile.
@@ -181,7 +188,7 @@ A release's `### Upgrade` section lists the steps derived repos take by hand; `t
 ### Changed
 
 - CMake 4.4.4 from Kitware's apt repository, locally and in the CI image, which pins its version
-  (`CMAKE_VERSION` in `docker/ci/Dockerfile`). [docs/kit/build.md](docs/kit/build.md#toolchain)
+  (`CMAKE_VERSION` in `docker/ci/Dockerfile`). [docs/kit/build.md][toolchain]
   shows how to add the repository to a machine.
 - cmake_template's toolchain report notes when the CI image's CMake and the installed one differ.
 
@@ -215,7 +222,7 @@ A release's `### Upgrade` section lists the steps derived repos take by hand; `t
 - A `dev` build runs the fast tests: the `dev` preset sets `NOM_SKIP_TEST_LABELS` to
   `integration;kit`, whose tests build other projects, so `ctest` in `build/dev` leaves them out
   with or without a preset. `complete` and the other presets run every test
-  ([docs/kit/build.md](docs/kit/build.md#tests)).
+  ([docs/kit/build.md][tests]).
 - Bootstrap names how many tests of each label a preset runs, and records a result that needs no
   fix as `NOTE`. The presets section of `docs/kit/build.md` says what each preset is for and why
   `ci` optimizes.
@@ -233,7 +240,7 @@ A release's `### Upgrade` section lists the steps derived repos take by hand; `t
 - `tools/toolchain_updates.py`, run by bootstrap in cmake_template only: newer `g++-N` and
   `clang-N` packages than the presets name, a newer Boost, apt upgrades for the installed tools,
   and newer releases of the submodules, the Catch2 download and CMake. How to adopt one:
-  [docs/lab/toolchain.md](docs/lab/toolchain.md#keeping-the-toolchain-current).
+  [docs/lab/toolchain.md][toolchain-updates].
 
 ### Fixed
 
@@ -322,7 +329,7 @@ A release's `### Upgrade` section lists the steps derived repos take by hand; `t
 - To use Boost, call `nom_find_boost()` in the top-level `CMakeLists.txt` after
   `nom_project_options()` and before `add_subdirectory(core)`, as new repos do, and list `Boost`
   in `nom_install_package(DEPENDENCIES …)` when exported targets link it. Install the Boost
-  packages from [docs/kit/build.md](docs/kit/build.md#toolchain) where they are missing.
+  packages from [docs/kit/build.md][toolchain] where they are missing.
 
 ## [0.8.2] - 2026-10-12
 
@@ -362,7 +369,7 @@ A release's `### Upgrade` section lists the steps derived repos take by hand; `t
 - Git hooks in `tools/kit/hooks/`, which `./bootstrap.sh` enables for each clone by pointing
   `core.hooksPath` at them, unless the setting already names other hooks. `pre-commit` checks
   the staged copy of each staged file for whitespace errors, formatting and SPDX headers;
-  `commit-msg` rejects `Co-Authored-By` trailers ([docs/kit/build.md](docs/kit/build.md#git-hooks)).
+  `commit-msg` rejects `Co-Authored-By` trailers ([docs/kit/build.md][git-hooks]).
 - `tools/kit/checks/format.sh --staged` and `tools/kit/checks/headers.py --staged` check the
   staged copy of each staged file, as the pre-commit hook does. The header check covers the hooks.
 
@@ -562,3 +569,13 @@ A release's `### Upgrade` section lists the steps derived repos take by hand; `t
 - The example code (library `example`, app `hello`, their tests, the library usage test project) and the lab.
 - `tools/init_project.py`, which turns a copy of the template into an empty repo, and
   `tools/sync_template.py`, which keeps derived repos in step with the template.
+
+[format]: https://keepachangelog.com/en/1.1.0/
+[semver]: https://semver.org
+[versioning]: docs/kit/build.md#versioning
+[licensing]: docs/kit/new_repo.md#licensing
+[clang-22]: docs/lab/toolchain.md#clang-22
+[toolchain]: docs/kit/build.md#toolchain
+[tests]: docs/kit/build.md#tests
+[toolchain-updates]: docs/lab/toolchain.md#keeping-the-toolchain-current
+[git-hooks]: docs/kit/build.md#git-hooks

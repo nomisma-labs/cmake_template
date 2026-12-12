@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from tools.kit.project_license import LICENSES, POLICY_FILE, load_policy, parse_policy, project_license_text
-from tools.kit.sync_template import TEMPLATE_OWNED, read_template_ref, write_template_ref
+from tools.kit.sync_template import TEMPLATE_OWNED, changelog_excerpt, read_template_ref, write_template_ref
 
 TEMPLATE_PROJECT = "cmake_template"
 # The example code, the lab and the template-only files. Every path must exist.
@@ -132,7 +132,7 @@ def start_changelog(text: str) -> str:
     preamble, sections = text.split("\n## ", 1) if "\n## " in text else (text, "")
     if not sections:
         raise InitError("CHANGELOG.md: expected a preamble followed by '## ' sections")
-    return preamble.rstrip("\n") + "\n\n## [Unreleased]\n"
+    return changelog_excerpt(text, preamble.rstrip("\n") + "\n\n## [Unreleased]") + "\n"
 
 
 def planned_edits(name: str, license_choice: str, copyright_text: str | None) -> dict[str, str]:

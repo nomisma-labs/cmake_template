@@ -61,8 +61,8 @@ def make_template(root: Path, script: str) -> Path:
         'tools/kit/added.py': "print('added')\n",
         'tools/kit/checks/tool.py': 'import sys\n\nsys.exit(0)\n',
         'CMakeLists.txt': 'project(template\n    VERSION 1.1.0\n    LANGUAGES CXX)\n',
-        'CHANGELOG.md': '# Changelog\n\n## [1.1.0] - 2026-02-01\n\n### Upgrade\n\n- Call the moved helpers.\n\n'
-                        '## [1.0.0] - 2026-01-01\n',
+        'CHANGELOG.md': '# Changelog\n\n## [1.1.0] - 2026-02-01\n\n### Upgrade\n\n- Call the [moved helpers][helpers].\n\n'
+                        '## [1.0.0] - 2026-01-01\n\n[helpers]: cmake/kit/api/helpers.cmake\n[unused]: README.md\n',
     })
     (template / 'cmake/kit/api').mkdir()
     git(template, 'mv', 'cmake/kit/helpers.cmake', 'cmake/kit/api/helpers.cmake')
@@ -130,8 +130,10 @@ def main() -> None:
                      'AGENTS.md:1: cmake/kit/helpers.cmake -> cmake/kit/api/helpers.cmake',
                      'AGENTS.md:1: docs/kit/build.md -> removed',
                      '  tools/kit/mine.py',
-                     '- Call the moved helpers.'):
+                     '- Call the [moved helpers][helpers].',
+                     '[helpers]: cmake/kit/api/helpers.cmake'):
             check(line in result.stdout, f'missing from the report: {line}', result)
+        check('[unused]:' not in result.stdout, 'unrelated link in the upgrade report', result)
         git(repo, 'commit', '--quiet', '-m', 'Sync')
         result = sync(repo)
         check(result.returncode == 0 and 'up to date' in result.stdout, 'a synced repo is not up to date', result)

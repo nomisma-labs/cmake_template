@@ -99,6 +99,8 @@ def main() -> None:
             assert not git(repo, "status", "--porcelain"), "initializer left an uncommitted repo"
             assert not (repo / "src/example").exists() and not (repo / "tests/kit").exists()
             assert not (repo / "tools/init_project.py").exists()
+            changelog = (repo / "CHANGELOG.md").read_text()
+            assert "[versioning]: docs/kit/build.md#versioning" in changelog and "docs/lab/" not in changelog
             policy = json.loads((repo / "project_license.json").read_text())
             assert policy["license"] == license_id and "CMakeLists.txt" in policy["mit_files"]
             assert policy["copyright"] == owner and owner in (repo / "LICENSE").read_text()

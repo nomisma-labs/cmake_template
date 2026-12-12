@@ -1,6 +1,6 @@
 # Toolchain findings
 
-Supported tools and versions are recorded in [Build: Toolchain](../kit/build.md#toolchain).
+Supported tools and versions are recorded in [Build: Toolchain][toolchain].
 The presets use GCC 16 for normal builds and Clang 22 for the second compiler and sanitizers.
 
 ## Keeping the toolchain current
@@ -9,7 +9,7 @@ The template moves to new compilers and dependency releases first, and every rep
 `./bootstrap.sh` here ends with two reports, recorded as a `NOTE` when something is newer:
 
 - `Dependency updates`, which every repo runs: its git submodules against their upstream releases
-  ([build.md](../kit/build.md#dependencies)).
+  ([build.md][dependencies]).
 - `Toolchain updates`, from `tools/toolchain_updates.py`, here only: the compilers and Boost
   against apt's packages, the Catch2 the kit requires and the installed CMake against their
   releases, the Catch2 builds use, and the CI image's CMake and Catch2.
@@ -40,7 +40,7 @@ refreshes what apt knows. When a note appears, or at least once a month:
    `RUN_CLANG_TIDY=run-clang-tidy-23` runs the naming check with the new clang-tidy.
 2. Record the verdict and any workaround here, with the versions, as the findings below do.
 3. To adopt it, change the files the report lists (presets, bootstrap, checks, the CI image and
-   the [toolchain table](../kit/build.md#toolchain)), run `./bootstrap.sh`, and release with an
+   the [toolchain table][toolchain]), run `./bootstrap.sh`, and release with an
    `### Upgrade` step that names the packages to install. The CI image rebuilds when its
    Dockerfile changes on `master`; the other repos get the change through their next sync.
    CI's runs for a push start on the image published before it. When the change needs tools the
@@ -79,7 +79,7 @@ cmake --workflow --preset asan
 
 ## Third-party module boundaries
 
-The [third-party findings](third_party_in_modules.md) cover the GCC 16 warning when exporting a
+The [third-party findings][third-party] cover the GCC 16 warning when exporting a
 nlohmann JSON alias and the tested Metal typelist alias on GCC 16 and Clang 19. JSON stays private
 to the settings implementation; the exported typelist alias uses the standard library since Metal
 moved to assembly.
@@ -122,3 +122,7 @@ presets changed (through `clang22` and `asan22` personal presets):
   exactly as clang-format 19 did.
 - The clang-tidy 22 naming check reports nothing over 15, 15 and 19 files.
 - clangd 22 checks `apps/hello/main.cpp` without errors, in 3.9 s against clangd 19's 5.2 s.
+
+[toolchain]: ../kit/build.md#toolchain
+[dependencies]: ../kit/build.md#dependencies
+[third-party]: third_party_in_modules.md
